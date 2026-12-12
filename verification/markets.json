@@ -1,0 +1,9 @@
+{
+  "all_permutations": 4016900,
+  "markets": 6450,
+  "maximal_high_matchings": 20280,
+  "nonperfect_rejections": 71255,
+  "oriented_bipartite_graphs": 1290,
+  "stable_permutations": 44320,
+  "strict_markets": 5160
+}

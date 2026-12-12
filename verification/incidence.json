@@ -1,0 +1,8 @@
+{
+  "cartesian_graphs": 5,
+  "graphs": 814,
+  "independent_sets": 8870,
+  "maximal_matchings": 39022002,
+  "subcubic_instances": 558,
+  "variable_placements": 308888
+}

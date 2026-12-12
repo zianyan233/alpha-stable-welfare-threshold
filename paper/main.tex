@@ -1,0 +1,220 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=22mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,unicode-math,lmodern,xcolor}
+\definecolor{ink}{RGB}{27,69,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The welfare threshold for approximate stability in two-sided matching},pdfauthor={Yuanhongde Wang}}
+\newenvironment{proof}{\par\smallskip\noindent\emph{Proof.}\ }{\hfill\rule{5pt}{5pt}\par\smallskip}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\SW}{\operatorname{SW}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\ind}{\operatorname{is}}
+\newcommand{\dd}{\mathop{\mathrm{diag}}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\bfseries The welfare threshold for approximate stability\\in two-sided matching}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026 \quad\textbar\quad Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+When can one maximize welfare subject to approximate stability? Suppose the smaller valuation of each acceptable pair is at least a fraction $\mu$ of the larger. Fernandez Abad, Klumper and Schäfer show that an unrestricted welfare maximizer is $\alpha$-stable when $\alpha\le\mu/(1+\mu)$, and ask what happens computationally above this threshold. For every fixed pair of rationals $0<\mu\le1$ and $\mu/(1+\mu)<\alpha<1$, we prove strong NP-completeness of the welfare decision problem and APX-completeness of optimization. Hardness holds with complete strict preferences, positive integer valuations of linear magnitude and asymmetry parameter exactly $\mu$. One order of the pairs induces every preference list; the ordinary stable matching is unique. The reduction first turns a maximal matching into a stable allocation with a fixed welfare loss per selected edge. A perturbation breaks all local ties without changing any welfare difference. A second, incidence-based construction gives an exact correspondence between attainable welfare levels and independent-set sizes.
+\end{abstract}
+
+\section{Which optimum?}
+A matching market has two sides of equal size $N$. For a row $i$ and column $j$, let $v_{ij}$ and $w_{ji}$ be their respective nonnegative valuations for pairing. A pair is compatible when both are positive. A matching is a set of disjoint compatible pairs. Allowing the empty matching makes no difference here: when a compatible pair exists, it blocks the empty matching. Unmatched agents get zero. Write $u_i$ and $u'_j$ for the current row and column payoffs. For $0<\alpha\le1$, pair $(i,j)$ blocks precisely when
+\begin{equation}\label{eq:block}
+   u_i<\alpha v_{ij}\qquad\text{and}\qquad u'_j<\alpha w_{ji}.
+\end{equation}
+Absence of such pairs is $\alpha$-stability. At $\alpha=1$ this is ordinary weak stability. Welfare is $\SW(M)=\sum_{(i,j)\in M}(v_{ij}+w_{ji})$. Assume some pair is compatible. The tight parameter of the market is
+\[
+ \mu_*=\min_{(i,j)\ {\rm compatible}}
+ \frac{\min(v_{ij},w_{ji})}{\max(v_{ij},w_{ji})}.
+\]
+A $\mu$-bounded instance has $\mu_*\ge\mu$. Write $\OPT$ for unrestricted maximum welfare, and $\OPT_\alpha$ for the maximum over $\alpha$-stable matchings.
+
+Fernandez Abad, Klumper and Schäfer~\cite[Definition~1 and Sections~5--6]{fks} distinguish an efficiency guarantee against $\OPT$ from the problem of computing $\OPT_\alpha$. Their Theorem~1 gives the best possible worst-case efficiency guarantee against the first benchmark. Their Theorem~2 proves hardness in a regime $\alpha>(N-1)/N$ with ties. No fixed $\alpha<1$ satisfies that condition for unbounded $N$. They ask whether hardness holds throughout the open interval above the efficiency threshold, and about approximation of the \emph{best stable} solution in that interval.
+
+\begin{theorem}\label{main}
+Fix rational $0<\mu\le1$ and $0<\alpha\le1$.
+\begin{enumerate}
+\item If $\alpha\le\mu/(1+\mu)$, then maximizing welfare over $\alpha$-stable matchings of $\mu$-bounded instances is polynomial-time solvable.
+\item If $\mu/(1+\mu)<\alpha<1$, deciding whether $\OPT_\alpha\ge\omega$ for a positive input threshold $\omega$ is strongly NP-complete. Maximizing stable welfare is APX-complete under PTAS reductions. This holds even on complete strict lists induced by a single order of \emph{pairs}, with $\mu_*=\mu$ and integer valuations in $[1,C_{\mu,\alpha}N]$.
+\item At $\alpha=1$ strict lists give a polynomial-time problem. If ties are allowed, the hardness and approximation conclusions of part 2 still hold for complete lists, now with ties and even with constant-size valuation alphabets.
+\end{enumerate}
+\end{theorem}
+
+Here the input uses binary rationals, or integers in the stated restrictions. One may clear all denominators on an instance by a common multiplier of polynomial bit length; this preserves relative error. The order in part 2 ranks \emph{edges} of the complete bipartite graph; each agent restricts it to incident edges. It is not a common ranking of agents on either side. In particular when $\mu=1$ every pair already has identical valuations at its two ends.
+
+\paragraph{Known sides of the classification.}
+For part 1, if a pair blocks, remove the at most two incident matched edges and insert the pair. The welfare removed is at most $(1+1/\mu)(u_i+u'_j)$, strictly less than $(1+1/\mu)\alpha(v_{ij}+w_{ji})\le v_{ij}+w_{ji}$. Thus any unrestricted maximizer works, including at equality~\cite[Proposition~1]{fks}. With strict lists and $\alpha=1$, the integral stable marriage polytope permits linear optimization~\cite{vv,roth}. For APX membership in the hard region, the algorithm of~\cite[Theorem~1]{fks} gives welfare at least
+\[
+  \min\{1,\mu/(\alpha(1+\mu))\}\,\OPT
+  \ \ge\ \min\{1,\mu/(\alpha(1+\mu))\}\,\OPT_\alpha .
+\]
+This is a positive constant for fixed parameters. Even ordinary stability gives a constant: after breaking ties arbitrarily, deferred acceptance yields an ordinarily stable matching in the original instance. Charge each edge of an optimal matching to an endpoint whose current payoff is at least its value for that edge. Such an endpoint exists by stability. Each is charged at most once and each charge is at most $1+1/\mu$ times the corresponding payoff.
+
+\paragraph{Relation to greedy matching.}
+In symmetric markets ordinary weak stability amounts to processing edges by decreasing weight, permitting a choice among tied edges. Indeed, a highest remaining edge of a stable solution can be processed first: at the current maximum weight there must be a matched edge, or an edge of this weight would block. The same argument applies after removing the two matched ends. Conversely, the earlier removed end of any omitted edge already earns at least its weight. Deligkas, Mertzios and Spirakis~\cite[Theorems~4--6]{dms} prove hardness for optimizing greedy matching with just two weights on bipartite graphs and study a threshold of two in the ratio of consecutive edge weights. Minimum maximal matching on bipartite graphs of maximum degree three is already NP-hard by Yannakakis and Gavril~\cite{yg}. We do not claim the greedy interpretation or the use of maximal matching as new. Our task is to obtain the exact stability threshold for \emph{every} prescribed asymmetry, complete the graph, and make all lists strict without losing the objective gap. In our strict instances ordinary stability leaves no choice at all.
+
+\section{A market for an arbitrary bipartite graph}\label{sec:market}
+Let $H$ be a bipartite graph with parts $A,B$, written with arcs $i\to j$ from $A$ to $B$. Use the index set $U=A\sqcup B$ on \emph{both} sides of the market, with $N=|U|>0$. For $i\in A$ the row is the original agent and the column its private copy; for $i\in B$ the column is original and the row its copy. Diagonals are private pairs. Arcs of $H$ become high pairs, always between originals. Every other pair is a filler.
+
+\paragraph{Choosing three levels.}
+Throughout this construction $\mu/(1+\mu)<\alpha\le1$. Choose
+\begin{align*}
+  b&=\tfrac12\left(\frac{1}{1+\mu}+\frac{\alpha}{\mu}\right),
+       &r&=\mu b, & P&=(1+\mu)b,\\
+  s&=\tfrac12\min\{P-1,\alpha r\},&
+  d&=\tfrac18\min\{\alpha-r,s,(1-\alpha)s,1-\alpha\}.
+\end{align*}
+The feasibility of the open interval $1/(1+\mu)<b<\alpha/\mu$ is exactly the hypothesized gap. Its left inequality makes two private pairs collectively preferable to one high pair and one filler, while the right inequality ensures that an original agent on its private pair wants a high pair. We have $r>0$, $s>0$, $d\ge0$, and $d>0$ for $\alpha<1$. Directly from the definitions,
+\begin{equation}\label{eq:margins}
+\begin{gathered}
+ 1+s<P,\qquad r+4d<\alpha,\qquad s+2d<\alpha r,\\
+ \alpha(s+2d)\le s,\qquad \alpha(1+2d)\le1 .
+\end{gathered}
+\end{equation}
+For instance $2s\le\alpha r$ and $2d\le s/4$, while $2\alpha d\le 2d$ proves the two weak inequalities using $8d\le (1-\alpha)s$ and $8d\le1-\alpha$.
+
+\paragraph{Balanced perturbation.}
+Number the sites bijectively by $0,\ldots,N-1$ and give them tags $t_i=d\,\mathrm{index}(i)/(N+1)$. Write $B_i=b+4t_i/(1+\mu)$ and $L_i=\mu B_i$. The full market is
+\begin{equation}\label{eq:table}
+\begin{array}{c|cc}
+  \text{pair} & v_{ij}&w_{ji}\\\hline
+  i=j,\ i\in A &L_i&B_i\\
+  i=j,\ i\in B &B_i&L_i\\
+  i\to j\in H &1+t_i+t_j&1+t_i+t_j\\
+  \text{remaining pairs}&s+t_i+t_j&s+t_i+t_j.
+\end{array}
+\end{equation}
+This makes the market complete and positive. Diagonals attain ratio $\mu$; other pairs have ratio one. Originals receive $L_i\in[r,r+4d]$ on their private pairs and copies receive $B_i\ge L_i$. A copy sees only its private pair and fillers, so it does not matter if $B_i>1$.
+
+\begin{lemma}\label{lem:order}
+For $\alpha<1$ every list is strict and all lists are induced by one order on pairs. In particular the market has a unique ordinary stable matching.
+\end{lemma}
+\begin{proof}
+Every high value beats every original's private value, which in turn beats every filler, by~\eqref{eq:margins}. Copies rank their private partner first. Give each pair the smaller of its two valuations as a common score: this only lowers the private score at a copy and preserves all comparisons. Within a row or column, distinct alternatives of the same off-diagonal kind have distinct scores because the other endpoints have distinct tags. Break any remaining ties in the global order arbitrarily; they involve disjoint pairs. The top remaining edge is mandatory under ordinary stability because otherwise both ends strictly prefer it. Repeating proves uniqueness, with existence given by the same greedy procedure.
+\end{proof}
+
+\begin{lemma}\label{lem:normal}
+Every $\alpha$-stable matching is perfect. A perfect matching is $\alpha$-stable if and only if
+\begin{enumerate}
+\item its high pairs form a maximal matching of $H$;
+\item every site not incident to one of these high pairs is matched on its diagonal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If a row is unmatched, some column is unmatched as well. Their positive pair blocks, proving perfection. Suppose a site is not covered by the selected high pairs and its private pair is absent. Its original and copy both get at most $s+2d$, strictly below $\alpha r$, so the private pair blocks. If some high edge has neither endpoint covered by the selected high pairs, its two originals earn at most $\max\{r+4d,s+2d\}<\alpha$. This high edge blocks. Thus both conditions are necessary.
+
+Conversely, even the smallest achieved payoff is at least $s$, so no filler can block by $\alpha(s+2d)\le s$. Each omitted high edge has an endpoint already receiving at least $1\ge\alpha(1+2d)$. For an omitted private pair, the original is on a high edge and receives at least one, more than its private value. This exhausts all pairs.
+\end{proof}
+
+\begin{corollary}\label{lem:cost}
+Put
+\[
+  B_0=NP+4\sum_{i\in U}t_i,\qquad \lambda=2(P-1-s)>0.
+\]
+Each maximal matching of $H$ with $h$ edges has exactly $h!$ stable completions, all with welfare $B_0-\lambda h$. There are no other stable matchings.
+\end{corollary}
+\begin{proof}
+After matching the high pairs and the forced diagonals, the remaining agents are the $h$ copies of each side's matched originals. They occupy opposite-side sites of different kinds and have only fillers between them. Every bijection works by Lemma~\ref{lem:normal}. In particular one can just transpose each chosen arc's two sites while fixing the others.
+
+Every selected pair contributes a base weight ($P$ on a diagonal, $2$ on a high edge, $2s$ on a filler) plus $2t_i+2t_j$. This also holds on the diagonal because $B_i+L_i=P+4t_i$. The total tag contribution is independent of the permutation. There are $N-2h$ diagonals, $h$ high pairs and $h$ fillers, proving the formula.
+\end{proof}
+
+\section{Ports and independent sets}\label{sec:ports}
+Let $G=(V,E)$ be a nonempty simple graph without isolated vertices. Write $v=|V|$, $m=|E|$. To obtain $H$, let $A$ consist of the $v$ vertices and one guard $g_e$ per edge. Put three ports in $B$ for every edge $e=xy$: $p_{e,x},p_{e,y},q_e$. Add exactly the following five edges per input edge:
+\[
+ \begin{array}{c|c}
+ \text{row in }A&\text{neighbours contributed in }B\\\hline
+ x&p_{e,x}\\
+ y&p_{e,y}\\
+ g_e&p_{e,x},p_{e,y},q_e .
+ \end{array}
+\]
+Thus the endpoints are joined by a four-edge path with a private leaf at its midpoint. In particular $N=v+4m$. If the input has maximum degree three, the graph of high pairs has maximum degree three too.
+
+\begin{lemma}\label{lem:ports}
+The sets of vertices of $V$ left unmatched by maximal matchings of $H$ are precisely the independent sets of $G$. For each such set $I$ the matching has size $v+m-|I|$.
+\end{lemma}
+\begin{proof}
+Each guard must be matched, or its edge to $q_e$ could be added. If both $x,y$ are unmatched, then both of their incidence ports at $e$ must be matched. Each can now only be assigned to $g_e$, a contradiction. Thus the unmatched set is independent, and counting the matched sites in $A$ gives the size.
+
+Conversely, match $g_e$ to the port of the endpoint in $I$ if there is one, and to $q_e$ otherwise. Each vertex outside $I$ chooses any incident port of its own. These choices exist, hit distinct ports, and avoid all guard choices. Every unmatched vertex has all its ports taken, so no edge can be added.
+\end{proof}
+
+The construction gives the exact welfare spectrum
+\begin{equation}\label{eq:spectrum}
+ \{\SW(M):M\text{ is }\alpha\text{-stable}\}
+   =\{T(|I|): I\subseteq V\text{ independent}\},
+ \qquad T(k)=B_0-\lambda(v+m-k).
+\end{equation}
+It also gives maps in both directions: read off the vertices whose original agents have not taken a high pair, or use the preceding lemma followed by the transposition completion. The two maps are not required to be inverse bijections.
+
+\paragraph{Example.}
+Let $G$ be one edge and choose $\mu=1,\alpha=3/4$. Then $b=5/8$, $s=1/8$, $d=1/256$ and $\lambda=1/4$. There are six sites. When the guard takes its leaf, both originals must take their incidence ports, giving $3!=6$ completions at welfare $B_0-3/4$. When the guard takes an endpoint port the opposite endpoint must match, yielding $2\cdot 2!=4$ completions at $B_0-1/2$. If the guard and leaf have the largest tags on their respective parts, the ordinary stable matching takes their pair first. The unique ordinary stable solution is then strictly worse than the best relaxed one.
+
+\section{Complexity and approximation}
+For any target $k\ge0$ use $\omega=T(k)$. There are no isolated vertices, so $v\le 2m$ and $N\ge2(v+m)$. Since $B_0\ge NP$ and $\lambda<2P$, this threshold is positive. As $\lambda>0$, equation~\eqref{eq:spectrum} proves
+\[
+   \OPT_\alpha\ge T(k)
+     \quad\Longleftrightarrow\quad
+   G\text{ has an independent set of size at least } k .
+\]
+All comparisons are exact; there is no rounding of the threshold.
+
+\paragraph{Decision hardness and size.}
+For clarity, even the elementary reduction from 3-SAT suffices as an input source. Use a triangle per clause with one vertex for each literal occurrence and join occurrences of complementary literals across clauses. An independent set of size the number of clauses is equivalent to choosing a consistent true literal per clause. Use at least one clause and three occurrences per clause, so there are no isolated vertices. For the bounded-degree version one can instead use a variable cycle of length $2p$ for a variable with $p$ occurrences, using a single edge for $p=1$ and omitting unused variables. Designate alternating vertices as the two truth choices, one of each per occurrence. Keep the clause triangles but \emph{replace} the complementary edges by linking each occurrence to its own variable vertex for the truth choice that falsifies it. The independence number is at most the number of clauses plus the number of occurrences. Equality forces an alternating choice on every variable cycle and one true literal per clause, and a satisfying assignment gives equality. Degrees are at most three.
+
+All levels and tag coefficients are fixed rationals. More explicitly, let $C$ be a common denominator for $b,r,s,d,4d/(1+\mu),4\mu d/(1+\mu)$. Multiplying the valuations and threshold by $C(N+1)$ makes all entries integral, without changing~\eqref{eq:block}, valuation ratios or relative welfare errors. Valuations become $O_{\mu,\alpha}(N)$ and the threshold is $O_{\mu,\alpha}(N^2)$ for $0\le k\le v$. The dense table is constructible in polynomial time. Checking the two inequalities at each pair and summing welfare are polynomial-time operations, so the decision problem is strongly NP-complete. At $\alpha=1$ the tags vanish; the same proof uses just the fixed levels $b,r,s,1$, and can use the fixed multiplier $C$ alone. Here ties are essential to this construction.
+
+\paragraph{A relative-error reduction.}
+Use Maximum Independent Set on graphs of maximum degree three, APX-complete by Alimonti and Kann~\cite[Theorem~3.2]{ak}. Isolated vertices may be removed and then inserted into the answer; this cannot increase relative loss. An edgeless input can be solved directly. Write $p$ for the maximum independent-set size of the remaining graph. A greedy independent set takes a vertex and discards it and at most three neighbours, so $p\ge v/4$. As $m\le3v/2$,
+\begin{equation}\label{eq:cap}
+    N\le 7v\le28p,\qquad
+    \OPT_\alpha=T(p)\le B_0\le 28p(P+4d).
+\end{equation}
+For any stable output $M$ with $\SW(M)\ge (1-\delta)\OPT_\alpha$, recover $I$ as above. In the unscaled units,
+\[
+   \lambda(p-|I|)=\OPT_\alpha-\SW(M)
+       \le\delta\,\OPT_\alpha\le 28\delta p(P+4d).
+\]
+Requesting relative loss $\delta=\eta\lambda/(28(P+4d))$ therefore suffices for relative loss $\eta$ in the independent set. The constant depends on the two fixed market parameters, never on the size. If values were scaled to integers, cancel the common multiplier before applying this display. This is a PTAS reduction, not a claim of an instance-independent absolute loss factor after integer scaling. Together with membership it proves APX-completeness and excludes a PTAS unless $\mathrm{P}=\mathrm{NP}$. This completes Theorem~\ref{main}.
+
+\paragraph{Parameters and scope.}
+The hardness construction also applies to every fixed real $\alpha$ strictly above the threshold and below one, on rational $\mu$-bounded inputs. More generally for real $\mu$ choose rational $\widehat\mu\ge\mu$ close enough that $\widehat\mu/(1+\widehat\mu)<\alpha$, using $\widehat\mu=\mu$ when rational. Pick rational $\alpha_-,\alpha_+$ strictly bracketing $\alpha$ inside this open interval. Define $b,r,s$ at $\widehat\mu,\alpha_-$, and in defining $d$ use $\alpha_--r$ and $1-\alpha_+$ in the respective terms. The strict upper bounds on private and filler values hold at $\alpha_-$; the weak bounds preventing deviations within a tier hold at $\alpha_+$. All comparisons used in the construction are therefore unchanged throughout the bracket. A rational table cannot have an irrational tight ratio. We make the complexity-class membership statements for rational parameters; no computational model for comparisons with arbitrary real constants is assumed. The approximation classification concerns $\OPT_\alpha$, not an exact best constant against that benchmark and not an improvement to the optimal worst-case efficiency against $\OPT$.
+
+\section{Verification and limits}
+The companion Lean~4 development formalizes the core rational reduction over arbitrary finite incidence data without isolated vertices. In particular, \texttt{Alpha.fixed\_instance} includes positivity, two-sided bounds, diagonal tightness, strictness below one, positivity of every target and the decision equivalence for matchings that may initially leave agents unmatched. A separate perfection lemma justifies applying the permutation arguments to arbitrary matchings. Theorems \texttt{Alpha.Graph.recover}, \texttt{realize} and \texttt{spectrum} give extraction, construction and the welfare identity; \texttt{Alpha.transfer} formalizes relative loss given the numerical size bound in~\eqref{eq:cap}. The common score comparisons are \texttt{Alpha.rank\_rows} and \texttt{Alpha.rank\_cols}. Complexity classes, polynomial encodings, the use of previous results, the greedy cardinality estimate, the number of completions and the extension to real parameters are paper arguments, not assertions about those classes inside Lean.
+
+Three exact tests accompany the proof. The first compares literal blocking to the structural characterization over all $1{,}290$ ordered bipartite templates on two through six sites with both parts nonempty, using five parameter pairs. The second checks all $814$ labelled graphs on two through five vertices without isolates. The third solves the whole market directly for a single edge, a three-vertex path and a triangle at all five settings. It prunes only after a blocking pair has its two assignments fixed; the sum of factorial sizes of pruned subtrees and stable leaves is checked against $N!$. These are finite regression tests, not a substitute for the proof. AI assistance was used in exploration, formalization, testing and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{fks}
+I.~Fernandez Abad, S.~Klumper and G.~Schäfer.
+\href{https://doi.org/10.24963/ijcai.2026/379}{Beyond stability: Improved efficiency guarantees for $\alpha$-stable matchings}.
+\emph{IJCAI}, pp.~3410--3417, 2026.
+\bibitem{ak}
+P.~Alimonti and V.~Kann.
+\href{https://doi.org/10.1016/S0304-3975(98)00158-3}{Some APX-completeness results for cubic graphs}.
+\emph{Theoretical Computer Science} 237:123--134, 2000.
+\bibitem{dms}
+A.~Deligkas, G.~B.~Mertzios and P.~G.~Spirakis.
+\href{https://doi.org/10.1609/aaai.v31i1.10561}{The computational complexity of weighted greedy matching}.
+\emph{AAAI}, 2017.
+\bibitem{roth}
+U.~G.~Rothblum. Characterization of stable matchings as extreme points of a polytope.
+\emph{Mathematical Programming} 54:57--67, 1992.
+\bibitem{vv}
+J.~H.~Vande Vate. Linear programming brings marital bliss.
+\emph{Operations Research Letters} 8:147--153, 1989.
+\bibitem{yg}
+M.~Yannakakis and F.~Gavril.
+\href{https://doi.org/10.1137/0138030}{Edge dominating sets in graphs}.
+\emph{SIAM Journal on Applied Mathematics} 38:364--372, 1980.
+\end{thebibliography}
+\end{document}
+

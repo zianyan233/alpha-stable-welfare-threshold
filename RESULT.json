@@ -1,0 +1,43 @@
+{
+  "status": "SOLVED",
+  "headline": "Fixed-parameter welfare maximization for two-sided alpha-stable matching is strongly NP-hard and APX-complete throughout the interval above mu/(1+mu) and below 1.",
+  "question": "IJCAI 2026, DOI 10.24963/ijcai.2026/379, section 6, p. 3416, optimal alpha-stable welfare: hardness and approximability",
+  "theorems": [
+    "Every fixed rational 0 < mu <= 1 and mu/(1+mu) < alpha < 1: strongly NP-complete decision and APX-complete optimization under PTAS reductions, even with complete strict preferences induced by a common order of pairs, tight mu, and positive integer valuations O(N).",
+    "Exact spectrum: stable welfare levels equal B0 - lambda*(v + m - |I|) for independent sets I in the source graph, with lambda > 0. Relative error transfers for maximum degree three.",
+    "At alpha=1 ties allow the same hardness with a constant alphabet. The known tractable cases are alpha <= mu/(1+mu) and strict lists at alpha=1."
+  ],
+  "scope": "Rational reduction formalized. Complexity, scaling, source hardness, counting and real-parameter bracketing in the manuscript. No claim of an exact approximation factor.",
+  "lean_files": [
+    "lean/Margins.lean",
+    "lean/Market.lean",
+    "lean/Blocking.lean",
+    "lean/Payoff.lean",
+    "lean/Bridge.lean",
+    "lean/Source.lean",
+    "lean/Paths.lean",
+    "lean/Dichotomy.lean",
+    "lean/Assignments.lean",
+    "lean/Guarantee.lean",
+    "lean/Order.lean"
+  ],
+  "verify_cmd": "cd lean && lake exe cache get && lake build Threshold && lake env python3 -B ../verification/replay.py",
+  "kernel": {
+    "version": "4.33.1",
+    "modules": 11,
+    "probes": 34,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  },
+  "tests": [
+    "verification/markets.py",
+    "verification/incidence.py",
+    "verification/joint.py"
+  ],
+  "independent_check": "Source and proof audit passed. Clean replay matched the saved transcript.",
+  "paper": "paper/main.pdf"
+}

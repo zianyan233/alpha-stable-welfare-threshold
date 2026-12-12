@@ -1,0 +1,13 @@
+{
+  "title": "The welfare threshold for approximate stability in two-sided matching",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "date": "2026-12-13",
+  "abstract": "For fixed rational parameters above the IJCAI 2026 welfare threshold and below ordinary stability, exact welfare decision is strongly NP-complete and optimization is APX-complete, even with strict complete preferences. No claim of an optimal approximation constant.",
+  "description": "For fixed rational parameters above the IJCAI 2026 welfare threshold and below ordinary stability, exact welfare decision is strongly NP-complete and optimization is APX-complete, even with strict complete preferences. No claim of an optimal approximation constant.",
+  "type": "preprint",
+  "status": "preprint",
+  "pdf": "paper/main.pdf",
+  "latex": "paper/main.tex"
+}
