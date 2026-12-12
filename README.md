@@ -1,5 +1,7 @@
 # The welfare threshold for approximate stability in two-sided matching
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135865.svg)](https://doi.org/10.5281/zenodo.25135865)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · December 2026 · Research preprint
 
 [Paper](paper/main.pdf) · [TeX](paper/main.tex) · [Main Lean theorem](lean/Guarantee.lean#L61) · [Proof audit](AUDIT.md) · [Exact replay](verification/replay.txt)
